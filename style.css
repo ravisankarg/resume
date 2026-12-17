@@ -49,7 +49,7 @@ svg { width: 1.25em; height: 1.25em; flex: none; fill: none; stroke: currentColo
   background: #fffffff7;
   border-bottom: 1px solid #e7ebf2;
 }
-.bar-inner, nav, nav a, .pdf, address, address a, .place, .place span, footer .wrap, footer a {
+.bar-inner, nav, nav a, .pdf, address div, address a, footer .wrap, footer a {
   display: flex;
   align-items: center;
 }
@@ -77,69 +77,77 @@ nav [aria-current]::after {
   padding: 11px 18px;
   gap: 9px;
   border-radius: 8px;
-  background: var(--blue);
-  color: white;
+  border: 1px solid #cbd7eb;
+  color: var(--blue);
   font-size: 14px;
   line-height: 1.5;
   letter-spacing: -.01em;
   font-weight: 570;
 }
-.pdf:hover { color: white; background: #143eaa; }
+.pdf:hover { background: var(--pale); }
 .pdf svg { stroke-width: 2; }
 .menu { display: none; }
 
 /* Profile */
-#profile { background: radial-gradient(ellipse 48% 79% at 78% 40%, #edf3ff 0%, transparent 80%); }
+#profile { background: linear-gradient(110deg, #fff 28%, #f7faff); border-bottom: 1px solid var(--line); }
 .hero {
   display: grid;
   grid-template-columns: 64% 36%;
   align-items: center;
-  padding-block: clamp(46px, 4.5vw, 76px);
+  padding-block: clamp(42px, 4vw, 64px);
 }
 .intro { position: relative; z-index: 1; }
 h1, h2 { font-family: var(--serif); color: var(--ink); font-weight: 500; }
 h1 {
-  font-size: clamp(52px, 6.05vw, 78px);
+  font-size: clamp(52px, 5.5vw, 70px);
   line-height: 1.08;
   letter-spacing: -.047em; word-spacing: .03em;
   margin: .15em 0 .05em -.035em;
 }
-.role { color: var(--blue); font-size: clamp(19px, 1.88vw, 24px); letter-spacing: -.035em; font-weight: 570; line-height: 1.36; }
-.place { gap: 15px; font-size: 16px; line-height: 1.4; color: var(--muted); margin-top: 11px; }
-.place span:first-child { color: #34445b; font-weight: 520; }
-.place span + span { gap: 6px; }
-.place span + span::before { content: ""; height: 15px; width: 1px; background: #b9c3d4; margin-right: 9px; }
-.place svg { width: 17px; height: 17px; }
-.bio { margin: 26px 0; max-width: 60ch; padding-right: 2%; font-size: 17px; line-height: 1.72; text-wrap: pretty; }
-address { gap: 9px clamp(16px, 1.9vw, 30px); font: 520 14px/1.35 Inter, sans-serif; flex-wrap: wrap; color: #233651; }
-address a { padding-block: 5px; gap: 8px; }
-address svg { color: var(--blue); width: 18px; height: 18px; }
-address .external { color: #647590; width: 13px; height: 13px; margin-left: -4px; stroke-width: 2; }
-address a:hover .external { color: var(--blue); }
+.bio {
+  margin: 20px 0 22px;
+  max-width: min(60ch, 94%);
+  font-size: 17px;
+  line-height: 1.72;
+  text-wrap: pretty;
+  color: #2d3e55;
+}
+.bio p + p { margin-top: 14px; }
+address { font: 500 14px/1.4 Inter, sans-serif; color: var(--text); }
+address div { gap: 24px; flex-wrap: wrap; }
+address a { gap: 8px; padding-block: 6px; }
+address a:hover { text-decoration: underline; text-underline-offset: 4px; }
+address svg { width: 18px; height: 18px; }
+.profiles { color: var(--blue); font-weight: 560; }
+.contact { margin-top: 3px; }
+.contact svg { color: var(--muted); width: 16px; height: 16px; }
 .portrait {
+  position: relative;
   display: grid;
   place-items: center;
-  width: 104%;
+  width: 95%;
   aspect-ratio: 490 / 420;
-  background: url("assets/orbits.svg") center / contain no-repeat;
   justify-self: center;
 }
+.portrait::before {
+  position: absolute;
+  content: "";
+  inset: 0;
+  background: url("assets/orbits.svg") center / contain no-repeat;
+  opacity: .45;
+}
 .portrait img {
+  position: relative;
   display: block;
-  width: 39%;
+  width: 41%;
   height: auto;
   border-radius: 50%;
-  box-shadow: 0 0 0 6px white, 0 2px 0 7px #dbe6ff, 0 10px 30px #284c982e;
+  box-shadow: 0 0 0 5px white, 0 4px 20px #284c981c;
 }
-.figures { background: #f3f7ff; border-block: 1px solid #dce5f6; }
-.figures dl { display: grid; grid-template-columns: repeat(4,1fr); padding: 31px 0 29px; text-align: center; }
-.figures dl div { position: relative; display: flex; flex-direction: column-reverse; justify-content: flex-end; align-items: center; gap: 5px; padding: 0 12px; }
-.figures dl div + div::before { content: ""; position: absolute; left: 0; top: 9%; height: 82%; width: 1px; background: #d2dcef; }
-.figures dd { color: var(--blue); font: 500 46px/1 var(--serif); letter-spacing: -.045em; font-variant-numeric: lining-nums; }
-.figures dt { font-weight: 500; color: #3b4b64; font-size: 14px; }
 
 /* Career timeline */
-.section { padding-top: 72px; }
+.section { padding-top: 62px; }
+#research { padding-top: 46px; }
 h2 {
   display: flex;
   align-items: center;
@@ -234,8 +242,7 @@ footer a:last-child { margin-left: auto; gap: 8px; color: var(--blue); }
 @media (max-width: 1120px) {
   .wrap { width: 91%; }
   .hero { grid-template-columns: 63% 37%; }
-  .bio { font-size: 16px; max-width: 58ch; margin: 20px 0; }
-  address { display: grid; grid-template-columns: max-content max-content; column-gap: 26px; }
+  .bio { font-size: 16px; margin: 18px 0; }
   .skills { gap: 32px 25px; }
 }
 @media (max-width: 960px) {
@@ -245,12 +252,9 @@ footer a:last-child { margin-left: auto; gap: 8px; color: var(--blue); }
   nav a { font-size: 13px; }
   .pdf { font-size: 13px; gap: 7px; padding: 10px 13px; }
   .brand { font-size: 29px; }
-  .place { font-size: 14px; gap: 10px; }
-  .place span + span::before { margin-right: 4px; }
   h1 { font-size: 5.9vw; }
   .skills { grid-template-columns: repeat(2,1fr); column-gap: 42px; }
   .section { padding-top: 60px; }
-  .figures dt { max-width: 18ch; text-wrap: balance; line-height: 1.4; }
 }
 @media (max-width: 850px) {
   .bar-inner { flex-wrap: wrap; height: auto; min-height: calc(var(--header) - 1px); }
@@ -276,14 +280,10 @@ footer a:last-child { margin-left: auto; gap: 8px; color: var(--blue); }
   }
   .menu-ready nav.open { display: grid; grid-template-columns: 1fr 1fr; }
   nav [aria-current]::after { display: none; }
-  .figures dl { padding-block: 26px; }
-  .figures dd { font-size: 40px; }
-  .figures dt { font-size: 13px; }
   .work::before { left: -28px; }
   .position:first-of-type .work::after { left: -21.5px; }
   .period { font-size: 14px; }
-  .portrait { width: 109%; }
-  .place { flex-wrap: wrap; }
+  .portrait { width: 103%; }
 }
 @media (max-width: 730px) {
   :root { --header: 64px; }
@@ -293,20 +293,12 @@ footer a:last-child { margin-left: auto; gap: 8px; color: var(--blue); }
   .portrait { width: min(62vw, 255px); margin-bottom: 10px; }
   .portrait img { width: 42%; box-shadow: 0 0 0 4px white, 0 6px 24px #284c9826; }
   h1 { font-size: clamp(31px,10.4vw,54px); margin: .16em 0 .14em; }
-  .role { font-size: clamp(15px,4.4vw,20px); }
-  .place { font-size: clamp(12px,3.36vw,15px); justify-content: center; gap: 8px; margin-top: 9px; }
-  .place svg { height: 1em; width: 1em; }
-  .place span + span { gap: 4px; }
-  .bio { margin: 19px auto; padding: 0; max-width: 50ch; font-size: 15px; line-height: 1.65; text-wrap: pretty; }
-  address { justify-content: center; gap: 7px 20px; font-size: 13px; }
+  .bio { margin: 14px auto 18px; max-width: 50ch; font-size: 15px; line-height: 1.65; }
+  .bio p + p { margin-top: 12px; }
+  address { font-size: 13px; }
+  address div { justify-content: center; gap: 0 18px; }
   address a { gap: 6px; }
   address svg { width: 16px; height: 16px; }
-  address .external { width: 11px; height: 11px; margin-left: -3px; }
-  .figures dl { width: 94%; grid-template-columns: 1fr 1fr; gap: 24px 0; }
-  .figures dl div { gap: 2px; padding-inline: 6px; }
-  .figures dl div:nth-child(3)::before { display: none; }
-  .figures dd { font-size: 36px; }
-  .figures dt { font-size: 12.5px; max-width: 21ch; }
   .section { padding-top: 46px; }
   h2 { font-size: 35px; gap: 18px; margin-bottom: 24px; }
   h3 { font-size: 20px; }
@@ -339,17 +331,15 @@ footer a:last-child { margin-left: auto; gap: 8px; color: var(--blue); }
   footer .brand { display: none; }
 }
 @media (max-width: 375px) {
-  address { font-size: 12px; column-gap: 12px; }
-  .place { font-size: 12px; gap: 6px; }
-  .place span + span::before { margin-right: 2px; }
+  address { font-size: 12px; }
+  address div { column-gap: 14px; }
   .pdf { font-size: 12px; }
   footer .wrap { gap: 8px; font-size: 12px; }
 }
 @media (max-width: 345px) {
-  address { column-gap: 8px; font-size: 11.6px; }
-  address svg { width: 14px; height: 14px; }
-  .place { flex-direction: column; }
-  .place span + span::before { display: none; }
+  address div { column-gap: 10px; }
+  address a { gap: 4px; }
+  address svg, .contact svg { width: 14px; height: 14px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
